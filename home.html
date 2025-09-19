@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <header class="bg-gray-800/80 backdrop-blur-sm shadow-lg sticky top-0 z-20">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">
+                AI Tools
+            </a>
+            <div id="nav-links" class="hidden md:flex space-x-2">
+                <a href="#" class="nav-link text-white bg-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-view="story-generator-view">បង្កើតរឿងគំនូរជីវចល</a>
+                <a href="#" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-view="tts-view">បង្កើតសំឡេងពីអត្ថបទ</a>
+            </div>
+            <div class="md:hidden">
+                <!-- Mobile menu button can be added here -->
+            </div>
+        </nav>
+    </header>
+
+    <main id="app-container" class="w-full flex items-start justify-center p-4">
+
+        <!-- Story Generator Tool -->
+        <div id="story-generator-view" class="view-container w-full">
+            <div class="w-full max-w-4xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 space-y-6 mt-8">
+                <div class="text-center">
+                    <h1 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500">កម្មវិធីបង្កើតរឿងគំនូរជីវចល AI</h1>
+                    <p class="text-gray-400 mt-2">សូមបំពេញព័ត៌មានខាងក្រោមដើម្បីឱ្យ AI បង្កើតគំនិតសាច់រឿងសម្រាប់អ្នក</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                    <div>
+                        <label for="genre" class="block mb-2 text-sm font-medium text-gray-300">ប្រភេទរឿង</label>
+                        <select id="genre" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            <option value="Adventure">ផ្សងព្រេង</option>
+                            <option value="Comedy">កំប្លែង</option>
+                            <option value="Sci-Fi">វិទ្យាសាស្ត្រ</option>
+                            <option value="Fantasy">ស្រមើស្រមៃ</option>
+                            <option value="Horror">រន្ធត់</option>
+                            <option value="Romance">មនោសញ្ចេតនា</option>
+                            <option value="Educational">អប់រំ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="audience" class="block mb-2 text-sm font-medium text-gray-300">សម្រាប់ទស្សនិកជន</label>
+                        <select id="audience" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            <option value="Kids" selected>កុមារ</option>
+                            <option value="Teens">យុវវ័យ</option>
+                            <option value="Adults">មនុស្សពេញវ័យ</option>
+                            <option value="All ages">គ្រប់វ័យ</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="language" class="block mb-2 text-sm font-medium text-gray-300">ភាសា</label>
+                        <select id="language" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            <option value="Khmer">ខ្មែរ</option>
+                            <option value="English">English</option>
+                            <option value="French">Français</option>
+                            <option value="Thai">ไทย</option>
+                            <option value="Japanese">日本語</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="idea" class="block mb-2 text-sm font-medium text-gray-300">បញ្ចូលគំនិត ឬតួអង្គ (ឧ. ឆ្មាអវកាស, ព្រៃវេទមន្ត)</label>
+                        <input type="text" id="idea" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" placeholder="ឧ. រ៉ូបូតចេះធ្វើម្ហូប...">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button id="generateBtn" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-800 font-bold rounded-lg text-lg px-5 py-3 text-center transition-transform transform hover:scale-105 duration-300">
+                        ✨ បង្កើតរឿង
+                    </button>
+                </div>
+
+                <div id="resultContainer" class="relative bg-gray-900 rounded-xl p-6 min-h-[200px] border border-gray-700">
+                    <div id="loaderContainer" class="hidden absolute inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center rounded-xl z-10"><div class="loader"></div></div>
+                    <div id="placeholder" class="text-center text-gray-500 flex items-center justify-center min-h-[168px]"><p>💡 លទ្ធផលសាច់រឿងនឹងបង្ហាញនៅទីនេះ...</p></div>
+                    <div id="storyOutput" class="hidden text-left w-full max-h-96 overflow-y-auto pr-2"></div>
+                    <div id="errorOutput" class="hidden text-center text-red-400 flex items-center justify-center min-h-[168px]"></div>
+                </div>
+                
+                <div id="actionsContainer" class="hidden mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 justify-center items-center gap-4">
+                     <button id="copyBtn" class="w-full inline-flex items-center justify-center gap-2 text-white bg-purple-600 hover:bg-purple-700 focus:ring-4 focus:ring-purple-800 font-bold rounded-lg text-md px-5 py-2.5 transition-transform transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>ចម្លង</button>
+                    <button id="downloadBtn" class="w-full inline-flex items-center justify-center gap-2 text-white bg-green-600 hover:bg-green-700 focus:ring-4 focus:ring-green-800 font-bold rounded-lg text-md px-5 py-2.5 transition-transform transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/></svg>ទាញយក</button>
+                    <button id="imagePromptBtn" class="w-full inline-flex items-center justify-center gap-2 text-white bg-amber-600 hover:bg-amber-700 focus:ring-4 focus:ring-amber-800 font-bold rounded-lg text-md px-5 py-2.5 transition-transform transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-image" viewBox="0 0 16 16"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2h-12zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1h12z"/></svg>រូបភាព</button>
+                    <button id="videoPromptBtn" class="w-full inline-flex items-center justify-center gap-2 text-white bg-rose-600 hover:bg-rose-700 focus:ring-4 focus:ring-rose-800 font-bold rounded-lg text-md px-5 py-2.5 transition-transform transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-film" viewBox="0 0 16 16"><path d="M0 1a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1zm4 0v6h8V1H4zm8 8H4v6h8V9zM1 1v2h2V1H1zm2 3H1v2h2V4zM1 7v2h2V7H1zm2 3H1v2h2v-2zm-2 3v2h2v-2H1zM15 1h-2v2h2V1zm-2 3v2h2V4h-2zm2 3h-2v2h2V7zm-2 3v2h2v-2h-2zm2 3h-2v2h2v-2z"/></svg>វីដេអូ</button>
+                    <button id="audioPromptBtn" class="w-full inline-flex items-center justify-center gap-2 text-white bg-teal-600 hover:bg-teal-700 focus:ring-4 focus:ring-teal-800 font-bold rounded-lg text-md px-5 py-2.5 transition-transform transform hover:scale-105 duration-300"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-music-note-beamed" viewBox="0 0 16 16"><path d="M6 13c0 1.105-1.12 2-2.5 2S1 14.105 1 13c0-1.104 1.12-2 2.5-2s2.5.896 2.5 2zm9-2c0 1.105-1.12 2-2.5 2s-2.5-.895-2.5-2 1.12-2 2.5-2 2.5.895 2.5 2z"/><path fill-rule="evenodd" d="M14 11V2h1v9h-1zM6 3v10H5V3h1z"/><path d="M5 2.905a1 1 0 0 1 .9-.995l8-.8a1 1 0 0 1 1.1.995V3L5 4V2.905z"/></svg>សំឡេងបរិយាកាស</button>
+                </div>
+
+                <div id="promptResultContainer" class="hidden relative bg-gray-900 rounded-xl p-6 min-h-[100px] border border-gray-700 mt-6">
+                    <div id="promptLoaderContainer" class="hidden absolute inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center rounded-xl z-10"><div class="loader"></div></div>
+                    <div id="promptOutput" class="text-left w-full max-h-96 overflow-y-auto pr-2 text-gray-300 font-mono space-y-3"></div>
+                    <div id="promptErrorOutput" class="hidden text-center text-red-400"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text-to-Speech Tool -->
+        <div id="tts-view" class="view-container w-full hidden">
+            <div class="w-full max-w-4xl mx-auto bg-gray-800 rounded-2xl shadow-2xl p-6 md:p-8 space-y-6 mt-8">
+                <div class="text-center">
+                    <h1 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">កម្មវិធីបង្កើតសំឡេងពីអត្ថបទ AI</h1>
+                    <p class="text-gray-400 mt-2">ប្ដូរអត្ថបទរបស់អ្នកទៅជាសំឡេងធម្មជាតិដោយប្រើ AI</p>
+                </div>
+
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                    <div>
+                        <label for="emotionSelectTTS" class="block mb-2 text-sm font-medium text-gray-300">អារម្មណ៍នៃការនិយាយ</label>
+                        <select id="emotionSelectTTS" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                            <option value="normal" selected>ធម្មតា</option>
+                            <option value="friendly">រាក់ទាក់</option>
+                            <option value="excited">រំភើប</option>
+                            <option value="calm">ស្ងប់ស្ងាត់</option>
+                            <option value="joyful">រីករាយ</option>
+                            <option value="sad">សោកសៅ</option>
+                            <option value="serious">ម៉ឺងម៉ាត់</option>
+                            <option value="kid">កូនក្មេង</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="voiceSelect" class="block mb-2 text-sm font-medium text-gray-300">ជ្រើសរើសសម្លេង</label>
+                        <select id="voiceSelect" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5">
+                             <option value="" disabled selected>សូមជ្រើសរើសសំឡេង</option>
+                             <optgroup label="ភាសាខ្មែរ">
+                                 <option value="Leda" data-lang="Khmer">សំឡេងកូនក្មេង (Leda)</option>
+                                 <option value="Kore" data-lang="Khmer">សំឡេងបុរស ១ (Kore)</option>
+                                 <option value="Leda" data-lang="Khmer">សំឡេងនារី ១ (Leda)</option>
+                                 <option value="Charon" data-lang="Khmer">សំឡេងផ្តល់ព័ត៌មាន (Charon)</option>
+                                 <option value="Fenrir" data-lang="Khmer">សំឡេងរំភើប (Fenrir)</option>
+                                 <option value="Orus" data-lang="Khmer">សំឡេងបុរស ៣ (Orus)</option>
+                             </optgroup>
+                             <optgroup label="English">
+                                 <option value="Zephyr" data-lang="English">Zephyr (Bright)</option>
+                                 <option value="Iapetus" data-lang="English">Iapetus (Clear)</option>
+                                 <option value="Erinome" data-lang="English">Erinome (Clear)</option>
+                                 <option value="Algenib" data-lang="English">Algenib (Gravelly)</option>
+                             </optgroup>
+                             <optgroup label="ภาษาไทย">
+                                 <option value="Puck" data-lang="Thai">សំឡេងថៃ ១ (Puck)</option>
+                                 <option value="Sadachbia" data-lang="Thai">Sadachbia (Lively)</option>
+                             </optgroup>
+                             <optgroup label="日本語">
+                                 <option value="Vindemiatrix" data-lang="Japanese">សំឡេងជប៉ុន ១ (Vindemiatrix)</option>
+                                 <option value="Achird" data-lang="Japanese">Achird (Friendly)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                     <label for="textInputTTS" class="block mb-2 text-sm font-medium text-gray-300">អត្ថបទដើម្បីបំលែង</label>
+                     <textarea class="w-full min-h-[150px] p-4 bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-amber-500 focus:border-amber-500" id="textInputTTS" placeholder="សូមវាយបញ្ចូលអត្ថបទរបស់អ្នកនៅទីនេះ..."></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                     <label for="txtUpload" class="w-full text-center py-2.5 px-5 bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded-lg cursor-pointer text-sm">ផ្ទុកឯកសារ TXT ឡើង</label>
+                     <input type="file" id="txtUpload" class="hidden" accept=".txt">
+                     <label for="srtUpload" class="w-full text-center py-2.5 px-5 bg-gray-700 hover:bg-gray-600 border border-gray-600 rounded-lg cursor-pointer text-sm">ផ្ទុកឯកសារ SRT ឡើង</label>
+                     <input type="file" id="srtUpload" class="hidden" accept=".srt">
+                </div>
+                 
+                <div class="pt-4">
+                    <button id="generateBtnTTS" class="w-full text-gray-900 bg-amber-400 hover:bg-amber-500 focus:ring-4 focus:outline-none focus:ring-amber-300 font-bold rounded-lg text-lg px-5 py-3 text-center transition-transform transform hover:scale-105 duration-300">
+                        🔊 បង្កើតសំឡេង
+                    </button>
+                </div>
+                
+                <div id="ttsResultContainer" class="relative bg-gray-900 rounded-xl p-6 min-h-[100px] border border-gray-700">
+                    <div id="ttsLoader" class="hidden absolute inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center rounded-xl z-10"><div class="loader"></div></div>
+                    <div id="ttsPlaceholder" class="text-center text-gray-500 flex items-center justify-center min-h-[56px]"><p>🎵 លទ្ធផលសំឡេងនឹងបង្ហាញនៅទីនេះ...</p></div>
+                    <audio id="audioPlayer" class="hidden w-full" controls></audio>
+                    <div id="ttsError" class="hidden text-center text-red-400 flex items-center justify-center min-h-[56px]"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <script src="main.js"></script>
+    </body>
+</html>
